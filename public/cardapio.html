@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>O Telhado - Cardápio</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="cardapio.css">
+</head>
+
+<body>
+    <header class="topo">
+        <h1>O TELHADO</h1>
+        <p>MATCHA • CAFÉ • DOCES • CARDÁPIO</p>
+
+        <nav>
+            <button onclick="irPara('index.html')">Início</button>
+            <button onclick="irPara('mesas.html')">Reserva</button>
+            <button onclick="irPara('cardapio.html')">Cardápio</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="pagina-cardapio">
+            <h2>CARDÁPIO</h2>
+            <p>
+                Escolha entre cafés, matchas, doces e salgados preparados para deixar
+                seu momento mais leve.
+            </p>
+
+            <div class="controles-cardapio">
+                <input class="botao-principal" type="button" value="Listar Cardápio" onclick="ListarCardapio()">
+
+                <select id="categoriaSelect" class="select-categoria">
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Cafes">Cafés</option>
+                    <option value="Matchas">Matchas</option>
+                    <option value="Chas">Chás</option>
+                    <option value="Bebidas_Geladas">Bebidas Geladas</option>
+                    <option value="Doces">Doces</option>
+                    <option value="Bolos">Bolos</option>
+                    <option value="Sanduiches">Sanduíches</option>
+                    <option value="Tortas_e_Quiches">Tortas e Quiches</option>
+                    <option value="Cafe_da_Manha">Café da Manhã</option>
+                    <option value="Especialidades_da_Casa">Especialidades da Casa</option>
+                </select>
+                
+                <input class="botao-principal" type="button" value="Listar Por Categoria" onclick="ListarCategoria()">
+                <input class="select-categoria"type="text"  id="procurandoProduto" placeholder="Digite o nome do produto">
+                <input class="botao-principal" type="button" value="Buscar Produto" onclick="BuscarProduto()">
+            </div>
+
+            <div id="resultadoTodas" class="resultado-cardapio"></div>
+        </section>
+    </main>
+
+    <script>
+        function irPara(pagina) {
+            window.location.href = pagina;
+        }
+
+        async function ListarCardapio() {
+            debugger;
+            try {
+                const response = await fetch(`http://localhost:3001/Cardapio`);
+                const data = await response.json();
+
+                let resultadoHTML = '<h3>Cardápio completo</h3>';
+
+                if (data.cardapio.length > 0) {
+                    resultadoHTML += '<ul>';
+
+                    data.cardapio.forEach(produto => {
+                        resultadoHTML += `
+                            <li>
+                                <strong>${produto.nome_produto}</strong><br>
+                                Preço: R$ ${produto.preco_produto}<br>
+                                Descrição: ${produto.descricao_produto}<br>
+                                <img src="${produto.imagem_produto}" alt="${produto.nome_produto}">
+                            </li>
+                        `;
+                    });
+
+                    resultadoHTML += '</ul>';
+                } else {
+                    resultadoHTML += '<p>Nenhum produto no cardápio.</p>';
+                }
+
+                document.getElementById('resultadoTodas').innerHTML = resultadoHTML;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML =
+                    '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+
+        async function ListarCategoria() {
+            const categoria = document.getElementById('categoriaSelect').value;
+
+            if (!categoria) {
+                alert('Selecione uma categoria.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/Cardapio/${categoria}`);
+                const data = await response.json();
+
+                let resultadoHTML = `<h3>Produtos da categoria: ${categoria}</h3>`;
+
+                if (data.produtos.length > 0) {
+                    resultadoHTML += '<ul>';
+
+                    data.produtos.forEach(produto => {
+                        resultadoHTML += `
+                            <li>
+                                <strong>${produto.nome_produto}</strong><br>
+                                Preço: R$ ${produto.preco_produto}<br>
+                                Descrição: ${produto.descricao_produto}<br>
+                                <img src="${produto.imagem_produto}" alt="${produto.nome_produto}">
+                            </li>
+                        `;
+                    });
+
+                    resultadoHTML += '</ul>';
+                } else {
+                    resultadoHTML += '<p>Nenhum produto encontrado nesta categoria.</p>';
+                }
+
+                document.getElementById('resultadoTodas').innerHTML = resultadoHTML;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML =
+                    '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+
+        async function BuscarProduto() {
+            const nomeProduto = document.getElementById('procurandoProduto').value.trim();
+
+            if (!nomeProduto) {
+                alert('Digite o nome do produto para buscar.');
+                return;
+            }
+
+            const nomeJSON = {
+                nome_produto: nomeProduto
+            }
+
+            try {
+                const response = await fetch(`http://localhost:3001/Cardapio/Buscar/${nomeProduto}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(nomeJSON)
+                });
+                const data = await response.json();
+
+                let resultadoHTML = `<h3>Resultados da busca por: "${nomeProduto}"</h3>`;
+
+
+                if (data.produtos.length > 0) {
+                    resultadoHTML += '<ul>';
+
+                    data.produtos.forEach(produto => {
+                        resultadoHTML += `
+                            <li>
+                                <strong>${produto.nome_produto}</strong><br>
+                                Preço: R$ ${produto.preco_produto}<br>
+                                Descrição: ${produto.descricao_produto}<br>
+                                <img src="${produto.imagem_produto}" alt="${produto.nome_produto}">
+                            </li>
+                        `;
+                    });
+
+                    resultadoHTML += '</ul>';
+                } else {
+                    resultadoHTML += '<p>Nenhum produto encontrado com esse nome.</p>';
+                }
+
+                document.getElementById('resultadoTodas').innerHTML = resultadoHTML;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML =
+                    '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+    </script>
+</body>
+
+</html>

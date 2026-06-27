@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>O Telhado</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="mesas.css">
+</head>
+
+<body>
+    <header class="topo">
+        <h1>O TELHADO</h1>
+        <p>RESERVAS • MESAS • CAFÉ • MATCHA</p>
+
+        <nav>
+            <button onclick="irPara('index.html')">Início</button>
+            <button onclick="irPara('mesas.html')">Reserva</button>
+            <button onclick="irPara('cardapio.html')">Cardápio</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="pagina-reserva">
+            <h2>RESERVAS</h2>
+            <p>
+                Confira as mesas disponíveis para aproveitar seu momento no Telhado.
+            </p>
+
+            <input class="botao-principal" type="button" value="Ver Mesas" onclick="Mesas()">
+
+            <input class="botao-principal" type="button" value="Buscar Disponivel" onclick="BuscarDisponivel()">
+
+            <div id="resultadoTodas" class="resultado-mesas"></div>
+        </section>
+    </main>
+
+    <script>
+
+        function irPara(pagina) {
+            window.location.href = pagina;
+        }
+
+        const enderecoServidor = 'localhost';
+        const porta = '3001';
+
+        async function Mesas() {
+            try {
+                const response = await fetch(`http://${enderecoServidor}:${porta}/Mesas`);
+
+                const data = await response.json();
+
+
+                let resultadoHTML = '<h3>Mesas:</h3>';
+
+                resultadoHTML += '<div class="grade-mesas">';
+                data.mesas.forEach(mesa => {
+                    resultadoHTML += `
+                        <article class="card-mesa">
+                            <h3>Mesa ${mesa.numero_mesa}</h3>
+                            <p><strong>Capacidade:</strong> ${mesa.capacidade_mesa} pessoas</p>
+                            <p><strong>Localização:</strong> ${mesa.localizacao_mesa}</p>
+                            <p class="status-mesa"><strong>Disponível:</strong> ${mesa.disponivel}</p>
+                        </article>
+                    `;
+                });
+                resultadoHTML += '</div>';
+
+                document.getElementById('resultadoTodas').innerHTML = resultadoHTML;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML = '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+
+        async function BuscarDisponivel() {
+            try {
+                const response = await fetch(`http://${enderecoServidor}:${porta}/Mesas/Disponiveis`);
+                const data = await response.json();
+
+                let resultadoHTML = '<h3>Mesas Disponíveis:</h3>';
+
+                resultadoHTML += '<div class="grade-mesas">';
+                data.mesas.forEach(mesa => {
+                    resultadoHTML += `
+                        <article class="card-mesa">
+                            <h3>Mesa ${mesa.numero_mesa}</h3>
+                            <p><strong>Capacidade:</strong> ${mesa.capacidade_mesa} pessoas</p>
+                            <p><strong>Localização:</strong> ${mesa.localizacao_mesa}</p>
+                            <p class="status-mesa"><strong>Disponível:</strong> ${mesa.disponivel}</p>
+                        </article>
+                    `;
+                });
+                resultadoHTML += '</div>';
+
+                document.getElementById('resultadoTodas').innerHTML = resultadoHTML;
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('resultadoTodas').innerHTML = '<span class="erro">Erro na comunicação com o servidor</span>';
+            }
+        }
+    </script>
+</body>
+
+</html>

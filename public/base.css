@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;700&display=swap');
+
+:root {
+    --fundo: #fff8ea;
+    --creme: #f5ead2;
+    --verde-claro: #dfe8c8;
+    --verde: #7f9f5f;
+    --verde-escuro: #3f5f3b;
+    --marrom: #4a2f24;
+    --marrom-claro: #8a6247;
+    --borda: #d7c49e;
+    --branco: #fffdf6;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fundo);
+    color: var(--marrom);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+}
+
+.topo {
+    background-color: var(--creme);
+    border-bottom: 2px solid var(--borda);
+    padding: 34px 24px 24px 24px;
+    text-align: center;
+}
+
+.topo h1 {
+    margin: 0;
+    color: var(--marrom);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 56px;
+    letter-spacing: 4px;
+}
+
+.topo p {
+    margin: 6px 0 24px 0;
+    color: var(--verde-escuro);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background-color: var(--branco);
+    color: var(--marrom);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background-color: var(--verde);
+    color: white;
+    border-color: var(--verde);
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 42px 24px;
+    box-sizing: border-box;
+}
+
+footer {
+    border-top: 1px solid var(--borda);
+    padding-top: 22px;
+    text-align: center;
+    color: var(--marrom-claro);
+    font-weight: 800;
+}
+
+.erro {
+    display: inline-block;
+    background-color: #f8d7da;
+    color: #7a1f2b;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .topo h1 {
+        font-size: 40px;
+        letter-spacing: 2px;
+    }
+}

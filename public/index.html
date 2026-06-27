@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>O Telhado</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topo">
+        <h1>O TELHADO</h1>
+        <p>MATCHA • CAFÉ • DOCES • RESERVAS</p>
+
+        <nav>
+            <button onclick="irPara('index.html')">Início</button>
+            <button onclick="irPara('mesas.html')">Reserva</button>
+            <button onclick="irPara('cardapio.html')">Cardápio</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="boas-vindas">
+            <h2>BEM-VINDA AO TELHADO</h2>
+            <p>
+                Um café com clima leve, matcha gelado, doces artesanais
+                e mesas para bons momentos.
+            </p>
+        </section>
+
+        <section class="funcionalidades">
+            <h2>O QUE TEM POR AQUI</h2>
+
+            <div class="cards-funcionalidades">
+                <article>
+                    <h3>Cardápio online</h3>
+                    <p>
+                        Consulte os produtos da cafeteria diretamente pelo navegador.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Reservas de mesas</h3>
+                    <p>
+                        Veja as mesas disponíveis para planejar sua visita.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Produtos por categoria</h3>
+                    <p>
+                        Filtre cafés, matchas, doces, salgados e outras opções.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sobre-projeto">
+            <h2>SOBRE O PROJETO</h2>
+
+            <p>
+                Este projeto foi desenvolvido para a disciplina de Desenvolvimento Web 1.
+                A aplicação utiliza HTML, CSS e JavaScript no cliente, Node.js no servidor
+                e PostgreSQL como banco de dados relacional.
+            </p>
+
+            <p>
+                As páginas fazem requisições ao servidor usando JavaScript. O servidor
+                consulta o banco de dados e devolve as informações em formato JSON para
+                serem exibidas no navegador.
+            </p>
+        </section>
+
+        <footer>
+            <p>Desenvolvido por Yanara Karczetski de Lima</p>
+        </footer>
+    </main>
+
+    <script>
+        function irPara(pagina) {
+            window.location.href = pagina;
+        }
+    </script>
+</body>
+
+</html>

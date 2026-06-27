@@ -1,0 +1,99 @@
+.pagina-reserva {
+    text-align: center;
+}
+
+.pagina-reserva h2 {
+    margin: 0 0 10px 0;
+    color: var(--verde-escuro);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 38px;
+    letter-spacing: 2px;
+}
+
+.pagina-reserva > p {
+    max-width: 620px;
+    margin: 0 auto 24px auto;
+    color: var(--marrom-claro);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.botao-principal {
+    background-color: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.botao-principal:hover {
+    background-color: var(--verde-escuro);
+}
+
+.resultado-mesas {
+    margin-top: 24px;
+}
+
+.resultado-mesas h3 {
+    color: var(--marrom);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.grade-mesas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    text-align: left;
+}
+
+.card-mesa {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+.card-mesa h3 {
+    margin: 0 0 12px 0;
+    color: var(--verde-escuro);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 24px;
+}
+
+.card-mesa p {
+    margin: 8px 0;
+    color: var(--marrom-claro);
+    font-size: 16px;
+}
+
+.status-mesa {
+    background-color: var(--verde-claro);
+    border-radius: 999px;
+    padding: 8px 12px;
+    margin-top: 14px !important;
+    color: var(--verde-escuro) !important;
+    font-weight: 800;
+}
+
+.erro {
+    display: inline-block;
+    background-color: #f8d7da;
+    color: #7a1f2b;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 700;
+}
+
+@media (max-width: 800px) {
+    .grade-mesas {
+        grid-template-columns: 1fr;
+    }
+}
